@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🎓 Smart Study Planner</h1>
+        <p>Your Personalized Study Assistant</p>
+    </div>
+
+
+    <!-- DASHBOARD -->
+    <div class="card">
+
+        <h2>📊 Your Dashboard</h2>
+
+        <div class="dashboard">
+
+            <div class="stat">
+                <h3>📅</h3>
+                <p>Days Left</p>
+                <strong id="daysLeft">--</strong>
+            </div>
+
+            <div class="stat">
+                <h3>⏰</h3>
+                <p>Daily Hours</p>
+                <strong id="dailyHours">--</strong>
+            </div>
+
+            <div class="stat">
+                <h3>📚</h3>
+                <p>Subjects</p>
+                <strong id="totalSubjects">0</strong>
+            </div>
+
+            <div class="stat">
+                <h3>🎯</h3>
+                <p>Total Hours</p>
+                <strong id="totalHours">--</strong>
+            </div>
+
+        </div>
+
+        <br>
+
+        <label>Exam Date:</label>
+        <input type="date" id="examDate">
+
+        <label>Study Hours Per Day:</label>
+        <input
+            type="number"
+            id="studyHours"
+            min="1"
+            max="12"
+            placeholder="Example: 3"
+        >
+
+    </div>
+
+
+    <!-- SUBJECTS -->
+    <div class="card">
+
+        <h2>📚 Add Subjects</h2>
+
+        <label>Subject Name:</label>
+
+        <input
+            type="text"
+            id="subject"
+            placeholder="Example: Mathematics"
+        >
+
+        <label>Difficulty:</label>
+
+        <select id="difficulty">
+
+            <option value="1">Easy</option>
+            <option value="2">Medium</option>
+            <option value="3">Hard</option>
+
+        </select>
+
+        <button onclick="addSubject()">
+            ➕ Add Subject
+        </button>
+
+
+        <h3>Your Subjects</h3>
+
+        <ul id="subjectList"></ul>
+
+    </div>
+
+
+    <!-- GENERATE PLAN -->
+    <div class="card">
+
+        <button onclick="calculatePlan()">
+            🚀 Generate Smart Study Plan
+        </button>
+
+        <div id="planResult" class="plan"></div>
+
+        <div id="dailySchedule" class="plan"></div>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+    <div class="card progress-section">
+
+        <h2>📈 Study Progress</h2>
+
+        <div class="progress-container">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+        <p>
+            Overall Progress:
+            <strong id="progressText">0%</strong>
+        </p>
+
+        <div id="recommendation"></div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
